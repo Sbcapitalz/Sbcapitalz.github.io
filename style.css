@@ -129,8 +129,8 @@ header {
     .brand-logo { height: 48px; }
 }
 
-/* Piilotetaan nav-toggle ja navigaatio mobiilissa kokonaan */
-.nav-toggle {
+/* Mobiilivalikko ei näy työpöytänäkymässä. */
+.mobile-nav {
     display: none;
 }
 
@@ -683,20 +683,142 @@ footer a:hover {
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* MOBIILI-TYYLIT - VALIKKO POISTETTU KOKONAAN */
+/* MOBIILI-TYYLIT */
 @media (max-width: 768px) {
-    /* Piilotetaan navigaatio kokonaan mobiilissa */
-    nav {
-        display: none !important;
+    .header-container > nav {
+        display: none;
     }
-    
-    .nav-toggle {
-        display: none !important;
-    }
-    
-    /* Header keskitys mobiilissa */
+
     .header-container {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .header-container .logo {
+        min-width: 0;
+        flex: 0 1 auto;
+    }
+
+    .mobile-nav {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .mobile-nav-toggle {
+        display: flex;
+        align-items: center;
         justify-content: center;
+        gap: .55rem;
+        min-width: 44px;
+        min-height: 48px;
+        padding: .5rem .75rem;
+        border: 1px solid var(--light-gray);
+        border-radius: var(--radius);
+        color: var(--dark);
+        background: var(--white);
+        font-weight: 600;
+        font-size: .95rem;
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .mobile-nav-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-nav-toggle::marker {
+        content: "";
+    }
+
+    .mobile-nav-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+    }
+
+    .mobile-nav[open] .mobile-nav-toggle {
+        color: var(--primary-dark);
+        background: #eff6ff;
+        border-color: #bfdbfe;
+    }
+
+    .mobile-nav-icon {
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+    }
+
+    .mobile-nav-icon > span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+    }
+
+    .mobile-nav[open] .mobile-nav-icon > span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .mobile-nav[open] .mobile-nav-icon > span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-nav[open] .mobile-nav-icon > span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .mobile-nav-panel {
+        position: absolute;
+        top: 100%;
+        right: 12px;
+        right: max(12px, env(safe-area-inset-right, 0px));
+        width: min(360px, calc(100% - 24px));
+        max-height: calc(100vh - 166px);
+        max-height: calc(100dvh - 166px - env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: .375rem;
+        border: 1px solid var(--light-gray);
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-nav-panel ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .mobile-nav-panel li + li {
+        border-top: 1px solid var(--light-gray);
+    }
+
+    .mobile-nav-panel li a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: .625rem .875rem;
+        border-radius: 6px;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-nav-panel li a::after {
+        content: none;
+    }
+
+    .mobile-nav-panel li a[aria-current="page"],
+    .mobile-nav-panel li a:hover,
+    .mobile-nav-panel li a:focus-visible {
+        color: var(--primary-dark);
+        background: #eff6ff;
     }
     
     h1 {
@@ -821,7 +943,7 @@ footer a:hover {
 
 /* Print Styles */
 @media print {
-    .nav-toggle,
+    .mobile-nav,
     .cta-buttons,
     .social-links,
     footer {
