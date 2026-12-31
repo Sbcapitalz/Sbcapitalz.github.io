@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Tiedosto -->
-    <link rel="stylesheet" href="style.css?v=20261231">
+    <link rel="stylesheet" href="style.css?v=20261231-2">
     
     <!-- Structured Data for Local Business -->
     <script type="application/ld+json">
@@ -364,6 +364,7 @@
         <div class="grid grid-2">
             <div class="card">
                 <h3>Lähetä tarjouspyyntö</h3>
+                <p class="form-contact-intro">Voit myös soittaa <a href="tel:+358449501929">044 950 1929</a> tai lähettää viestin osoitteeseen <a href="mailto:sbcapitaloy@gmail.com">sbcapitaloy@gmail.com</a>.</p>
                 <form id="contact-form" action="https://formsubmit.co/sbcapitaloy@gmail.com" method="POST">
                     <input type="hidden" name="_subject" value="Uusi yhteydenottopyyntö - Muuttopalvelu Lehto">
                     <input type="hidden" name="_next" value="https://muuttopalvelulehto.fi/kiitos">
@@ -505,7 +506,23 @@
                         <textarea id="message" name="message" rows="4" placeholder="Kuvaile tässä mahdollisia erikoistavaroita kuten piano, isot kalusteet, pakkauspalvelun tarve jne."></textarea>
                     </div>
                     
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Lähetä tarjouspyyntö</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lähetä tarjouspyyntö</button>
+                    <p id="form-send-status" class="form-send-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+                    <div class="form-alternatives">
+                        <h4>Ota yhteyttä vaihtoehtoisesti</h4>
+                        <div class="form-alternative-actions">
+                            <a class="btn btn-contact-link" href="tel:+358449501929"><i class="fas fa-phone" aria-hidden="true"></i> Soita</a>
+                            <a class="btn btn-contact-link" id="email-quote" href="mailto:sbcapitaloy@gmail.com?subject=Tarjouspyynt%C3%B6"><i class="fas fa-envelope" aria-hidden="true"></i> Avaa sähköpostiluonnos</a>
+                            <button type="button" class="btn btn-contact-link" id="copy-quote" hidden><i class="fas fa-copy" aria-hidden="true"></i> Kopioi lomaketiedot</button>
+                        </div>
+                        <p class="form-alternative-note">Voit avata täytettyjen tietojen pohjalta sähköpostiluonnoksen tai kopioida tiedot omaan sähköpostiisi. Vastaanottaja: <a href="mailto:sbcapitaloy@gmail.com">sbcapitaloy@gmail.com</a>.</p>
+                        <p id="quote-copy-status" class="form-copy-status" role="status" aria-live="polite"></p>
+                        <div id="quote-copy-fallback" class="form-copy-fallback" hidden>
+                            <label for="quote-copy-text">Kopioitava tarjouspyyntö</label>
+                            <textarea id="quote-copy-text" rows="7" readonly></textarea>
+                        </div>
+                        <noscript><p>Jos lomakkeen lähetys ei onnistu, ota yhteyttä puhelimitse tai sähköpostitse.</p></noscript>
+                    </div>
                 </form>
             </div>
             
@@ -571,6 +588,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261231"></script>
+    <script src="script.js?v=20261231-2"></script>
 </body>
 </html>
