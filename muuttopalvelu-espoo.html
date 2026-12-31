@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/style.css?v=20261231-mobile1">
+    <link rel="stylesheet" href="/style.css?v=20261231-nav1">
     <link rel="stylesheet" href="/city.css?v=20261231">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MVDDVDC0LR"></script>
 <script>
@@ -85,6 +85,23 @@
                 <img class="brand-logo" src="/assets/lehto-logo.webp" alt="Muuttopalvelu Lehto" width="800" height="206">
             </a>
             <nav aria-label="Päävalikko"><ul><li><a href="/">Etusivu</a></li><li><a href="/ohjeet.html">Muuttovinkit</a></li><li><a href="/#services">Palvelut</a></li><li><a href="/#pricing">Hinnasto</a></li><li><a href="/#about">Tietoa meistä</a></li><li><a href="#yhteys">Ota yhteyttä</a></li></ul></nav>
+            <details class="mobile-nav">
+                <summary class="mobile-nav-toggle">
+                    <span class="mobile-nav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>Valikko</span>
+                </summary>
+                <nav class="mobile-nav-panel" aria-label="Mobiilivalikko">
+                    <ul>
+                        <li><a href="/">Etusivu</a></li>
+                        <li><a href="/#services">Palvelut</a></li>
+                        <li><a href="/#pricing">Hinnasto</a></li>
+                        <li><a href="/#palvelualueet">Palvelualueet</a></li>
+                        <li><a href="/ohjeet.html">Muuttovinkit</a></li>
+                        <li><a href="/#about">Tietoa meistä</a></li>
+                        <li><a href="#yhteys">Ota yhteyttä</a></li>
+                    </ul>
+                </nav>
+            </details>
         </div>
     </header>
     <div class="breadcrumb">
@@ -192,5 +209,6 @@
     <a class="mobile-call-button" href="tel:+358449501929">
         <i class="fas fa-phone" aria-hidden="true"></i> Soita 044 950 1929
     </a>
+    <script src="/mobile-nav.js?v=20261231-1" defer></script>
 </body>
 </html>

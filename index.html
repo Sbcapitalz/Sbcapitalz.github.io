@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Tiedosto -->
-    <link rel="stylesheet" href="style.css?v=20261231-mobile1">
+    <link rel="stylesheet" href="style.css?v=20261231-nav1">
     
     <!-- Structured Data for Local Business -->
     <script type="application/ld+json">
@@ -113,7 +113,7 @@
             <a href="/" class="logo">
                 <img class="brand-logo" src="/assets/lehto-logo.webp" alt="Muuttopalvelu Lehto" width="800" height="206">
             </a>
-            <nav>
+            <nav aria-label="Päävalikko">
                 <ul>
                     <li><a href="/">Etusivu</a></li>
                     <li><a href="/ohjeet.html">Muuttovinkit</a></li>
@@ -123,6 +123,23 @@
                     <li><a href="#contact">Ota yhteyttä</a></li>
                 </ul>
             </nav>
+            <details class="mobile-nav">
+                <summary class="mobile-nav-toggle">
+                    <span class="mobile-nav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>Valikko</span>
+                </summary>
+                <nav class="mobile-nav-panel" aria-label="Mobiilivalikko">
+                    <ul>
+                        <li><a href="/" aria-current="page">Etusivu</a></li>
+                        <li><a href="#services">Palvelut</a></li>
+                        <li><a href="#pricing">Hinnasto</a></li>
+                        <li><a href="#palvelualueet">Palvelualueet</a></li>
+                        <li><a href="/ohjeet.html">Muuttovinkit</a></li>
+                        <li><a href="#about">Tietoa meistä</a></li>
+                        <li><a href="#contact">Ota yhteyttä</a></li>
+                    </ul>
+                </nav>
+            </details>
         </div>
     </header>
 
@@ -235,7 +252,7 @@
             <p><strong>Huomioi:</strong> Hinta koskee normaalia, valmiiksi pakattua muuttoa PK-seudulla. Hissittömät kohteet, pitkät kantomatkat, erittäin suuri tavaramäärä, erikoisesineet ja pakkauspalvelu hinnoitellaan erikseen. Lopullinen hinta vahvistetaan tarjouspyynnön perusteella. Kaikki hinnat sisältävät arvonlisäveron 25,5%.</p>
         </div>
         
-        <div class="card">
+        <div class="card" id="palvelualueet">
             <h3>Palvelemme koko PK-seudun ja Etelä-Suomen alueella</h3>
             <p>Toimimme laajalla alueella, mukaan lukien: Helsinki, Espoo, Vantaa, Kauniainen, Kerava, Järvenpää, Tuusula, Sipoo, Kirkkonummi, Vihti, Nurmijärvi, Hyvinkää, Riihimäki ja ympäröivät kunnat. PK-seudun muuttojen lisäksi teemme myös muuttoja kauemmaksi - kysy urakkahintaasi myös muualle muutettaessa! Tarjoamme kilpailukykyiset hinnat koko Etelä-Suomen alueella.</p>
             <h4>Tutustu paikallisiin muuttopalveluihimme</h4>
@@ -596,5 +613,6 @@
     <a class="mobile-call-button" href="tel:+358449501929">
         <i class="fas fa-phone" aria-hidden="true"></i> Soita 044 950 1929
     </a>
+    <script src="/mobile-nav.js?v=20261231-1" defer></script>
 </body>
 </html>
