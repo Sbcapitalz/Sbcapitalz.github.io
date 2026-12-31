@@ -1,0 +1,48 @@
+/* Local service pages: reuse the existing brand and isolate additions from the quote form. */
+.city-page .city-hero { padding: clamp(2.5rem, 5vw, 5rem) 0; }
+.city-page .city-hero h1 { margin-bottom: 1rem; }
+.city-page .city-hero p { margin-bottom: 1.25rem; }
+.city-page .city-hero-price { font-size: 1.05rem; }
+.city-page .city-hero-price strong { color: #fff; white-space: nowrap; }
+.city-page .hero .city-hero-note { margin: 1rem 0 0; font-size: .9rem; }
+.city-page .city-section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+.city-page .city-background { background: #eef4fa; padding: 0; }
+.city-page .city-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.city-page .city-prices-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.city-page .city-price-card { min-width: 0; height: auto; padding: 1.5rem; }
+.city-page .city-price-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+.city-page .city-price-card p { margin: .25rem 0 0; }
+.city-page .city-price-number { display: block; color: var(--primary-dark); font-size: clamp(1.7rem, 4vw, 2.15rem); font-weight: 700; }
+.city-page .city-price-number small { font-size: .95rem; font-weight: 600; }
+.city-page .city-detail { min-width: 0; height: auto; }
+.city-page .city-detail h3 { font-size: 1.15rem; }
+.city-page .city-detail p:last-child { margin-bottom: 0; }
+.city-page .city-example { margin-top: 1.5rem; padding: 1.5rem; border-left: 4px solid var(--primary); background: white; border-radius: var(--radius); }
+.city-page .city-example p:last-child { margin-bottom: 0; }
+.city-page .city-small { font-size: .9rem; }
+.city-page .city-more { margin: 1.5rem 0 0; }
+.city-page .city-section a:not(.btn) { color: var(--primary-dark); }
+.city-page .city-faq { display: grid; gap: .85rem; }
+.city-page .city-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; height: auto; border-top: 4px solid var(--primary); }
+.city-page .city-contact-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.25rem 0; }
+.city-page .city-contact-actions .btn { max-width: 100%; text-align: center; }
+.city-page .city-other { border-left: 1px solid var(--light-gray); padding-left: 1.5rem; }
+.city-page .city-other ul { list-style: none; }
+.city-page .city-other li { margin: 0 0 .75rem; }
+.city-page .city-email { overflow-wrap: anywhere; margin-bottom: 0; }
+.city-page .city-background .grid { gap: 1rem; }
+.city-page .card:hover { transform: none; }
+@media (max-width: 768px) {
+    .city-page .city-section { padding-top: 2rem; padding-bottom: 2rem; }
+    .city-page .city-contact { grid-template-columns: 1fr; }
+    .city-page .city-other { border-left: none; border-top: 1px solid var(--light-gray); padding: 1.25rem 0 0; }
+    .city-page .city-contact-actions { flex-direction: column; }
+    .city-page .city-prices { gap: .65rem; }
+    .city-page .city-price-card { padding: .85rem; }
+}
+@media (max-width: 480px) {
+    .city-page .city-prices-three { grid-template-columns: 1fr; }
+    .city-page .city-prices-three .city-price-card { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .city-page .city-prices-three .city-price-card h3 { margin-bottom: 0; }
+    .city-page .city-price-number { font-size: 1.6rem; }
+}
