@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Tiedosto -->
-    <link rel="stylesheet" href="style.css?v=20261231-logo">
+    <link rel="stylesheet" href="style.css?v=20261231-mobile1">
     
     <!-- Structured Data for Local Business -->
     <script type="application/ld+json">
@@ -378,141 +378,131 @@
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
                     
+                    <p class="form-required-note">Täytä neljä pakollista kenttää (*). Voit kertoa tarkemmat tiedot myöhemmin.</p>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Nimi *</label>
-                            <input type="text" id="name" name="name" required>
+                            <input type="text" id="name" name="name" autocomplete="name" required>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="email">Sähköposti *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
                         <div class="form-group">
                             <label for="phone">Puhelinnumero *</label>
-                            <input type="tel" id="phone" name="phone" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="move-date">Muuttopäivä *</label>
-                            <input type="date" id="move-date" name="move-date" required>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" required>
                         </div>
                     </div>
-                    
-                    <h4>Nykyinen asunto</h4>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="current-type">Asunnon tyyppi *</label>
-                            <select id="current-type" name="current-type" required>
-                                <option value="">Valitse</option>
-                                <option value="kerrostalo">Kerrostalo</option>
-                                <option value="rivitalo">Rivitalo</option>
-                                <option value="omakotitalo">Omakotitalo</option>
-                                <option value="toimisto">Toimisto</option>
-                                <option value="muu">Muu</option>
-                            </select>
+                            <label for="current-city">Mistä muutat? *</label>
+                            <input type="text" id="current-city" name="current-city" placeholder="Kaupunki tai kunta" required>
                         </div>
-                        
                         <div class="form-group">
-                            <label for="current-address">Osoite *</label>
-                            <input type="text" id="current-address" name="current-address" required>
+                            <label for="new-city">Mihin muutat? *</label>
+                            <input type="text" id="new-city" name="new-city" placeholder="Kaupunki tai kunta" required>
                         </div>
                     </div>
-                    
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="current-city">Kaupunki *</label>
-                            <input type="text" id="current-city" name="current-city" required>
+                            <label for="move-date">Muuttopäivä (jos tiedossa)</label>
+                            <input type="date" id="move-date" name="move-date">
                         </div>
-                        
                         <div class="form-group">
-                            <label for="current-postal">Postinumero *</label>
-                            <input type="text" id="current-postal" name="current-postal" required>
+                            <label for="email">Sähköposti (valinnainen)</label>
+                            <input type="email" id="email" name="email" autocomplete="email">
                         </div>
                     </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="current-floor">Kerros *</label>
-                            <input type="number" id="current-floor" name="current-floor" min="0" max="50" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="current-size">Neliöt *</label>
-                            <input type="number" id="current-size" name="current-size" min="10" max="500" required>
-                        </div>
-                    </div>
-                    
                     <div class="form-group">
-                        <label for="current-elevator">Hissi *</label>
-                        <select id="current-elevator" name="current-elevator" required>
-                            <option value="">Valitse</option>
-                            <option value="yes">Kyllä</option>
-                            <option value="no">Ei</option>
-                        </select>
+                        <label for="message">Lisätietoja (valinnainen)</label>
+                        <textarea id="message" name="message" rows="3" placeholder="Esim. tavaramäärä, asunnon koko tai muuton erityistoiveet"></textarea>
                     </div>
-                    
-                    <h4>Kohdeasunto</h4>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="new-type">Asunnon tyyppi *</label>
-                            <select id="new-type" name="new-type" required>
-                                <option value="">Valitse</option>
-                                <option value="kerrostalo">Kerrostalo</option>
-                                <option value="rivitalo">Rivitalo</option>
-                                <option value="omakotitalo">Omakotitalo</option>
-                                <option value="toimisto">Toimisto</option>
-                                <option value="muu">Muu</option>
-                            </select>
+                    <details class="quote-details">
+                        <summary>Tarkemmat muuttotiedot (valinnainen)</summary>
+                        <div class="quote-details-content">
+                            <h4>Lähtöasunto</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="current-type">Asunnon tyyppi</label>
+                                    <select id="current-type" name="current-type">
+                                        <option value="">Valitse</option>
+                                        <option value="kerrostalo">Kerrostalo</option>
+                                        <option value="rivitalo">Rivitalo</option>
+                                        <option value="omakotitalo">Omakotitalo</option>
+                                        <option value="toimisto">Toimisto</option>
+                                        <option value="muu">Muu</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="current-address">Osoite</label>
+                                    <input type="text" id="current-address" name="current-address">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="current-postal">Postinumero</label>
+                                    <input type="text" inputmode="numeric" id="current-postal" name="current-postal">
+                                </div>
+                                <div class="form-group">
+                                    <label for="current-floor">Kerros</label>
+                                    <input type="number" id="current-floor" name="current-floor" min="0" max="50">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="current-size">Neliöt</label>
+                                    <input type="number" id="current-size" name="current-size" min="10" max="500">
+                                </div>
+                                <div class="form-group">
+                                    <label for="current-elevator">Hissi</label>
+                                    <select id="current-elevator" name="current-elevator">
+                                        <option value="">Valitse</option>
+                                        <option value="yes">Kyllä</option>
+                                        <option value="no">Ei</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <h4>Kohdeasunto</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-type">Asunnon tyyppi</label>
+                                    <select id="new-type" name="new-type">
+                                        <option value="">Valitse</option>
+                                        <option value="kerrostalo">Kerrostalo</option>
+                                        <option value="rivitalo">Rivitalo</option>
+                                        <option value="omakotitalo">Omakotitalo</option>
+                                        <option value="toimisto">Toimisto</option>
+                                        <option value="muu">Muu</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-address">Osoite</label>
+                                    <input type="text" id="new-address" name="new-address">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-postal">Postinumero</label>
+                                    <input type="text" inputmode="numeric" id="new-postal" name="new-postal">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-floor">Kerros</label>
+                                    <input type="number" id="new-floor" name="new-floor" min="0" max="50">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-size">Neliöt</label>
+                                    <input type="number" id="new-size" name="new-size" min="10" max="500">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-elevator">Hissi</label>
+                                    <select id="new-elevator" name="new-elevator">
+                                        <option value="">Valitse</option>
+                                        <option value="yes">Kyllä</option>
+                                        <option value="no">Ei</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="new-address">Osoite *</label>
-                            <input type="text" id="new-address" name="new-address" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="new-city">Kaupunki *</label>
-                            <input type="text" id="new-city" name="new-city" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="new-postal">Postinumero *</label>
-                            <input type="text" id="new-postal" name="new-postal" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="new-floor">Kerros *</label>
-                            <input type="number" id="new-floor" name="new-floor" min="0" max="50" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="new-size">Neliöt *</label>
-                            <input type="number" id="new-size" name="new-size" min="10" max="500" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="new-elevator">Hissi *</label>
-                        <select id="new-elevator" name="new-elevator" required>
-                            <option value="">Valitse</option>
-                            <option value="yes">Kyllä</option>
-                            <option value="no">Ei</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="message">Lisätietoja (esim. erikoistavarat, pakkaustarpeet)</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Kuvaile tässä mahdollisia erikoistavaroita kuten piano, isot kalusteet, pakkauspalvelun tarve jne."></textarea>
-                    </div>
-                    
+                    </details>
+
                     <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lähetä tarjouspyyntö</button>
                     <p id="form-send-status" class="form-send-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
                     <div class="form-alternatives">
@@ -602,6 +592,9 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261231-2"></script>
+    <script src="script.js?v=20261231-mobile1"></script>
+    <a class="mobile-call-button" href="tel:+358449501929">
+        <i class="fas fa-phone" aria-hidden="true"></i> Soita 044 950 1929
+    </a>
 </body>
 </html>

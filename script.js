@@ -14,9 +14,10 @@ document.addEventListener('DOMContentLoaded', function() {
         contactForm.addEventListener('submit', function(e) {
             let valid = true;
             const requiredFields = this.querySelectorAll('[required]');
+            const validatedFields = this.querySelectorAll('[required], input[type="email"]');
             
             // Reset previous error styles
-            requiredFields.forEach(field => {
+            validatedFields.forEach(field => {
                 field.style.borderColor = '';
                 field.removeAttribute('aria-invalid');
                 field.removeAttribute('aria-describedby');
@@ -101,6 +102,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Reveal optional fields if a filled-in detail fails native validation.
+    if (contactForm) {
+        contactForm.addEventListener('invalid', function(e) {
+            const details = e.target.closest('details');
+            if (details) details.open = true;
+        }, true);
+    }
+
     // Date validation uses the visitor's local calendar date.
     if (moveDateField) {
         const refreshMinimumDate = () => { moveDateField.min = localDate(); };
@@ -164,37 +173,34 @@ document.addEventListener('DOMContentLoaded', function() {
         const quoteText = () => {
             const field = (name) => {
                 const input = contactForm.elements.namedItem(name);
-                if (!input || !input.value.trim()) return '–';
+                if (!input || !input.value.trim()) return '';
                 return input.tagName === 'SELECT'
                     ? input.options[input.selectedIndex].text
                     : input.value.trim();
             };
-            const lines = [
-                'Hei, haluaisin tarjouksen muutosta.',
-                '',
-                'Nimi: ' + field('name'),
-                'Sähköposti: ' + field('email'),
-                'Puhelin: ' + field('phone'),
-                'Muuttopäivä: ' + field('move-date'),
-                '',
-                'Nykyinen asunto',
-                'Asunnon tyyppi: ' + field('current-type'),
-                'Osoite: ' + field('current-address'),
-                'Kaupunki ja postinumero: ' + field('current-city') + ' ' + field('current-postal'),
-                'Kerros: ' + field('current-floor'),
-                'Neliöt: ' + field('current-size'),
-                'Hissi: ' + field('current-elevator'),
-                '',
-                'Kohdeasunto',
-                'Asunnon tyyppi: ' + field('new-type'),
-                'Osoite: ' + field('new-address'),
-                'Kaupunki ja postinumero: ' + field('new-city') + ' ' + field('new-postal'),
-                'Kerros: ' + field('new-floor'),
-                'Neliöt: ' + field('new-size'),
-                'Hissi: ' + field('new-elevator'),
-                '',
-                'Lisätiedot: ' + field('message')
-            ];
+            const lines = ['Hei, haluaisin tarjouksen muutosta.', ''];
+            const add = (label, name) => {
+                const value = field(name);
+                if (value) lines.push(label + ': ' + value);
+            };
+            add('Nimi', 'name');
+            add('Puhelin', 'phone');
+            add('Lähtökaupunki', 'current-city');
+            add('Kohdekaupunki', 'new-city');
+            add('Muuttopäivä', 'move-date');
+            add('Sähköposti', 'email');
+            for (const [prefix, title] of [['current', 'Lähtöasunto'], ['new', 'Kohdeasunto']]) {
+                const detailFields = [['Asunnon tyyppi', 'type'], ['Osoite', 'address'],
+                    ['Postinumero', 'postal'], ['Kerros', 'floor'], ['Neliöt', 'size'], ['Hissi', 'elevator']];
+                if (detailFields.some(([, name]) => field(prefix + '-' + name))) {
+                    lines.push('', title);
+                    detailFields.forEach(([label, name]) => add(label, prefix + '-' + name));
+                }
+            }
+            if (field('message')) {
+                lines.push('');
+                add('Lisätiedot', 'message');
+            }
             return lines.join('\n');
         };
 
@@ -256,6 +262,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 const data = Object.fromEntries(new FormData(contactForm));
                 // Keep _next in the HTML for normal form submissions; handle AJAX redirection locally.
                 delete data._next;
+                // Omit blank optional values from the submitted quote.
+                for (const key of Object.keys(data)) {
+                    if (!key.startsWith('_') && typeof data[key] === 'string' && !data[key].trim()) delete data[key];
+                }
                 const response = await fetch('https://formsubmit.co/ajax/sbcapitaloy@gmail.com', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
