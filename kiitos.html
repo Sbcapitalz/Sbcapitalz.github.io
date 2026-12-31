@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/lehto-favicon.png">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <title>Kiitos tarjouspyynnöstä | Muuttopalvelu Lehto</title>
     <meta name="description" content="Kiitos tarjouspyynnöstäsi. Olemme vastaanottaneet viestisi ja palaamme asiaan mahdollisimman pian.">
     <meta name="robots" content="noindex"> <!-- Tärkeää: Estää Googlea indeksoimasta kiitos-sivua hakutuloksiin -->
@@ -29,7 +31,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Tiedosto -->
-    <link rel="stylesheet" href="style.css?v=20261231-2">
+    <link rel="stylesheet" href="style.css?v=20261231-logo">
     
     <style>
         /* Pieni lisätyyli vain tälle sivulle, jotta sisältö keskittyy nätisti */
@@ -52,10 +54,7 @@
     <header>
         <div class="container header-container">
             <a href="/" class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-truck-moving"></i>
-                </div>
-                <div class="logo-text">Muuttopalvelu Lehto</div>
+                <img class="brand-logo" src="/assets/lehto-logo.webp" alt="Muuttopalvelu Lehto" width="800" height="206">
             </a>
             <nav>
                 <ul>
@@ -119,10 +118,9 @@
     <!-- Footer (Yksinkertaistettu versio) -->
     <footer class="bg-light" style="padding: 40px 0; margin-top: 40px;">
         <div class="container text-center">
-            <div class="logo-icon" style="font-size: 2rem; margin-bottom: 10px;">
-                <i class="fas fa-truck-moving"></i>
-            </div>
-            <h4>Muuttopalvelu Lehto</h4>
+            <a class="brand-footer-logo" href="/">
+                <img class="brand-logo" src="/assets/lehto-logo.webp" alt="Muuttopalvelu Lehto" width="800" height="206">
+            </a>
             <p>Ammattimaiset muutot PK-seudulla.</p>
             <p><i class="fas fa-envelope"></i> sbcapitaloy@gmail.com | <i class="fas fa-phone"></i> 044 950 1929</p>
             <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">&copy; <span id="current-year">2025</span> Muuttopalvelu Lehto. Kaikki oikeudet pidätetään.</p>

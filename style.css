@@ -97,19 +97,36 @@ header {
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
+    max-width: 100%;
     text-decoration: none;
 }
 
-.logo-icon {
-    font-size: 2rem;
-    color: var(--primary);
-    margin-right: 0.75rem;
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 52px;
+    max-width: 100%;
+    object-fit: contain;
 }
 
-.logo-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--dark);
+.brand-footer-logo {
+    display: inline-block;
+    background: var(--white);
+    padding: .5rem .75rem;
+    border-radius: var(--radius);
+    margin-bottom: .75rem;
+    max-width: 100%;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .header-container { gap: 1rem; }
+    .header-container nav ul { gap: 1rem; }
+    .header-container nav ul li a { font-size: .9rem; }
+}
+
+@media (max-width: 768px) {
+    .brand-logo { height: 48px; }
 }
 
 /* Piilotetaan nav-toggle ja navigaatio mobiilissa kokonaan */
