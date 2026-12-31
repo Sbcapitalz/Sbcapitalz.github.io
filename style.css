@@ -853,6 +853,83 @@ html {
     height: auto;
 }
 
+/* Submission feedback and alternative contact methods. */
+.form-contact-intro,
+.form-alternative-note {
+    overflow-wrap: anywhere;
+    font-size: 0.925rem;
+}
+.form-contact-intro a,
+.form-alternative-note a {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+.form-send-status:not(:empty) {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius);
+    background-color: #eff6ff;
+    color: var(--dark);
+    border: 1px solid #bfdbfe;
+}
+.form-send-status.is-error {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+.form-alternatives {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--light-gray);
+}
+.form-alternatives h4 {
+    margin-bottom: 0.75rem;
+}
+.form-alternative-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.btn-contact-link {
+    background: var(--white);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9rem;
+    max-width: 100%;
+    text-align: center;
+}
+.btn-contact-link:hover {
+    color: var(--primary-dark);
+    background: #eff6ff;
+}
+.form-alternatives [hidden] {
+    display: none !important;
+}
+.form-copy-status {
+    color: var(--dark);
+    font-size: 0.9rem;
+}
+.form-copy-fallback label {
+    display: block;
+    font-weight: 600;
+    margin: 0.5rem 0;
+}
+.form-copy-fallback textarea {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    font: inherit;
+    resize: vertical;
+}
+#contact-form button[type="submit"]:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
 /* Inline form validation messages must remain readable. */
 .form-error {
     color: #b91c1c;
