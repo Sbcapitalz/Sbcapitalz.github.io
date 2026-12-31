@@ -1,36 +1,15 @@
 // Simple navigation and form functionality for Muuttopalvelu Lehto
 document.addEventListener('DOMContentLoaded', function() {
-    // Lisätään pieni väli hero-osiolle kiinteän valikon takia
-    const headerHeight = document.querySelector('header').offsetHeight;
-    const heroSection = document.querySelector('.hero');
-    if (heroSection) {
-        heroSection.style.marginTop = headerHeight + 'px';
-    }
-
-    // Sivutuslinkkien sileä scrollaus
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            // Älä estä default-toimintoa jos kyseessä on anchor-linkki samalle sivulle
-            if (this.getAttribute('href') !== '#') {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const target = document.querySelector(targetId);
-                
-                if (target) {
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
-                    const offsetPosition = targetPosition - 100; // 100px offset valikon takia
-                    
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
-    });
-
     // Form validation
     const contactForm = document.getElementById('contact-form');
+    const moveDateField = document.getElementById('move-date');
+    const localDate = () => {
+        const date = new Date();
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return [year, month, day].join('-');
+    };
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             let valid = true;
@@ -39,7 +18,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // Reset previous error styles
             requiredFields.forEach(field => {
                 field.style.borderColor = '';
-                const errorMessage = field.parentNode.querySelector('.error-message');
+                field.removeAttribute('aria-invalid');
+                field.removeAttribute('aria-describedby');
+                const errorMessage = field.parentNode.querySelector('.form-error');
                 if (errorMessage) {
                     errorMessage.remove();
                 }
@@ -50,14 +31,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!field.value.trim()) {
                     valid = false;
                     field.style.borderColor = 'red';
+                    field.setAttribute('aria-invalid', 'true');
                     
                     // Add error message
                     const errorMessage = document.createElement('div');
-                    errorMessage.className = 'error-message';
-                    errorMessage.style.color = 'red';
-                    errorMessage.style.fontSize = '0.875rem';
-                    errorMessage.style.marginTop = '0.25rem';
+                    errorMessage.className = 'form-error';
                     errorMessage.textContent = 'Tämä kenttä on pakollinen';
+                    errorMessage.id = field.id + '-error';
+                    field.setAttribute('aria-describedby', errorMessage.id);
                     field.parentNode.appendChild(errorMessage);
                 }
             });
@@ -69,13 +50,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!emailRegex.test(emailField.value)) {
                     valid = false;
                     emailField.style.borderColor = 'red';
+                    emailField.setAttribute('aria-invalid', 'true');
                     
                     const errorMessage = document.createElement('div');
-                    errorMessage.className = 'error-message';
-                    errorMessage.style.color = 'red';
-                    errorMessage.style.fontSize = '0.875rem';
-                    errorMessage.style.marginTop = '0.25rem';
+                    errorMessage.className = 'form-error';
                     errorMessage.textContent = 'Syötä kelvollinen sähköpostiosoite';
+                    errorMessage.id = emailField.id + '-error';
+                    emailField.setAttribute('aria-describedby', errorMessage.id);
                     emailField.parentNode.appendChild(errorMessage);
                 }
             }
@@ -84,20 +65,26 @@ document.addEventListener('DOMContentLoaded', function() {
             const phoneField = document.getElementById('phone');
             if (phoneField && phoneField.value.trim()) {
                 const phoneRegex = /^[\+]?[0-9\s\-\(\)]+$/;
-                if (!phoneRegex.test(phoneField.value)) {
+                if (!phoneRegex.test(phoneField.value) || !/\d/.test(phoneField.value)) {
                     valid = false;
                     phoneField.style.borderColor = 'red';
+                    phoneField.setAttribute('aria-invalid', 'true');
                     
                     const errorMessage = document.createElement('div');
-                    errorMessage.className = 'error-message';
-                    errorMessage.style.color = 'red';
-                    errorMessage.style.fontSize = '0.875rem';
-                    errorMessage.style.marginTop = '0.25rem';
+                    errorMessage.className = 'form-error';
                     errorMessage.textContent = 'Syötä kelvollinen puhelinnumero';
+                    errorMessage.id = phoneField.id + '-error';
+                    phoneField.setAttribute('aria-describedby', errorMessage.id);
                     phoneField.parentNode.appendChild(errorMessage);
                 }
             }
             
+            if (moveDateField && moveDateField.value && moveDateField.value < localDate()) {
+                valid = false;
+                moveDateField.min = localDate();
+                moveDateField.reportValidity();
+            }
+
             if (!valid) {
                 e.preventDefault();
                 
@@ -114,26 +101,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Date validation - prevent past dates
-    const moveDateField = document.getElementById('move-date');
+    // Date validation uses the visitor's local calendar date.
     if (moveDateField) {
-        // Set min date to today
-        const today = new Date().toISOString().split('T')[0];
-        moveDateField.setAttribute('min', today);
-        
-        moveDateField.addEventListener('change', function() {
-            const selectedDate = new Date(this.value);
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            
-            if (selectedDate < today) {
-                this.style.borderColor = 'red';
-                alert('Valitse tulevaisuuden päivämäärä');
-                this.value = '';
-            } else {
-                this.style.borderColor = '';
-            }
-        });
+        const refreshMinimumDate = () => { moveDateField.min = localDate(); };
+        refreshMinimumDate();
+        moveDateField.addEventListener('focus', refreshMinimumDate);
+        window.addEventListener('pageshow', refreshMinimumDate);
     }
 
     // Real-time input validation
@@ -143,7 +116,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // Remove error styling when user starts typing
             if (this.style.borderColor === 'red') {
                 this.style.borderColor = '';
-                const errorMessage = this.parentNode.querySelector('.error-message');
+                this.removeAttribute('aria-invalid');
+                this.removeAttribute('aria-describedby');
+                const errorMessage = this.parentNode.querySelector('.form-error');
                 if (errorMessage) {
                     errorMessage.remove();
                 }
@@ -158,74 +133,34 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add loading state to form submission
+    // Disable the button only when validation permits the submission.
     if (contactForm) {
-        contactForm.addEventListener('submit', function() {
-            const submitButton = this.querySelector('button[type="submit"]');
-            if (submitButton) {
-                submitButton.innerHTML = '<i class="fas fa-spinner loading"></i> Lähetetään...';
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        if (submitButton) {
+            const originalLabel = submitButton.innerHTML;
+            contactForm.addEventListener('submit', function(e) {
+                if (e.defaultPrevented) return;
+                if (submitButton.disabled) {
+                    e.preventDefault();
+                    return;
+                }
+                submitButton.innerHTML = '<i class="fas fa-spinner loading" aria-hidden="true"></i> Lähetetään...';
                 submitButton.disabled = true;
-            }
-        });
+            });
+            // Restore the button if the browser returns to the form.
+            window.addEventListener('pageshow', function() {
+                submitButton.innerHTML = originalLabel;
+                submitButton.disabled = false;
+            });
+        }
     }
 
-    // Dynamic current year for copyright
-    const currentYearElement = document.querySelector('.footer-bottom p');
+    const currentYearElement = document.getElementById('current-year');
     if (currentYearElement) {
-        const currentYear = new Date().getFullYear();
-        currentYearElement.innerHTML = currentYearElement.innerHTML.replace('2025', currentYear);
+        currentYearElement.textContent = new Date().getFullYear();
     }
-
-    // Smooth scrolling for breadcrumb links (prevent sudden jumps)
-    const breadcrumbLinks = document.querySelectorAll('.breadcrumb a');
-    breadcrumbLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            // Allow default behavior for breadcrumb links
-            // They should navigate normally
-        });
-    });
-
-    // Enhance social media links
-    const socialLinks = document.querySelectorAll('.social-links a');
-    socialLinks.forEach(link => {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
-    });
-
-    // Add intersection observer for animations (optional)
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe cards for subtle animations
-    const cards = document.querySelectorAll('.card');
-    cards.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(card);
-    });
 
     console.log('Muuttopalvelu Lehto - Sivusto ladattu onnistuneesti');
-});
-
-// Handle page resizing
-window.addEventListener('resize', function() {
-    const headerHeight = document.querySelector('header').offsetHeight;
-    const heroSection = document.querySelector('.hero');
-    if (heroSection) {
-        heroSection.style.marginTop = headerHeight + 'px';
-    }
 });
 
 // Handle page load and ready state

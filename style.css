@@ -165,7 +165,7 @@ nav ul li a:hover:after {
     color: var(--white);
     padding: 8rem 0 5rem;
     text-align: center;
-    margin-top: 80px;
+    margin-top: 0;
 }
 
 .hero-content {
@@ -691,7 +691,7 @@ footer a:hover {
     }
     
     .hero {
-        margin-top: 70px;
+        margin-top: 0;
         padding: 5rem 0 3rem;
     }
     
@@ -839,6 +839,25 @@ footer a:hover {
 /* Animation for smooth scrolling */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Keep the service-area card from expanding past the contact form. */
+.service-area-card {
+    height: auto;
+}
+
+/* Inline form validation messages must remain readable. */
+.form-error {
+    color: #b91c1c;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
 }
 
 /* Focus styles for accessibility */

@@ -19,11 +19,6 @@
     
     <!-- Tähän voit lisätä Google Ads Conversion -koodin -->
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +51,7 @@
     <!-- Header - Leijuva valikko (Sama kuin etusivulla) -->
     <header>
         <div class="container header-container">
-            <a href="index.html" class="logo">
+            <a href="/" class="logo">
                 <div class="logo-icon">
                     <i class="fas fa-truck-moving"></i>
                 </div>
@@ -64,12 +59,12 @@
             </a>
             <nav>
                 <ul>
-                    <li><a href="index.html">Etusivu</a></li>
-                    <li><a href="ohjeet.html">Muutto-ohjeet</a></li>
-                    <li><a href="index.html#services">Palvelut</a></li>
-                    <li><a href="index.html#pricing">Hinnasto</a></li>
-                    <li><a href="index.html#about">Tietoa meistä</a></li>
-                    <li><a href="index.html#contact">Ota yhteyttä</a></li>
+                    <li><a href="/">Etusivu</a></li>
+                    <li><a href="/ohjeet.html">Muutto-ohjeet</a></li>
+                    <li><a href="/#services">Palvelut</a></li>
+                    <li><a href="/#pricing">Hinnasto</a></li>
+                    <li><a href="/#about">Tietoa meistä</a></li>
+                    <li><a href="/#contact">Ota yhteyttä</a></li>
                 </ul>
             </nav>
         </div>
@@ -79,7 +74,7 @@
     <div class="breadcrumb">
         <div class="container">
             <ol>
-                <li><a href="index.html">Etusivu</a></li>
+                <li><a href="/">Etusivu</a></li>
                 <li>Kiitos</li>
             </ol>
         </div>
@@ -98,7 +93,7 @@
             <div class="spacer"></div>
             
             <div class="cta-buttons" style="justify-content: center;">
-                <a href="index.html" class="btn btn-primary btn-large"><i class="fas fa-home"></i> Palaa etusivulle</a>
+                <a href="/" class="btn btn-primary btn-large"><i class="fas fa-home"></i> Palaa etusivulle</a>
             </div>
 
             <div class="spacer"></div>
@@ -107,7 +102,7 @@
 
             <h3>Mitä tehdä odotellessa?</h3>
             <p>Valmistaudu tulevaan muuttoon lukemalla hyödylliset vinkkimme.</p>
-            <a href="ohjeet.html" class="btn btn-secondary"><i class="fas fa-book"></i> Lue muutto-ohjeet</a>
+            <a href="/ohjeet.html" class="btn btn-primary"><i class="fas fa-book"></i> Lue muutto-ohjeet</a>
             
             <div class="spacer"></div>
             
@@ -130,9 +125,10 @@
             <h4>Muuttopalvelu Lehto</h4>
             <p>Ammattimaiset muutot PK-seudulla.</p>
             <p><i class="fas fa-envelope"></i> sbcapitaloy@gmail.com | <i class="fas fa-phone"></i> 044 950 1929</p>
-            <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">&copy; 2025 Muuttopalvelu Lehto. Kaikki oikeudet pidätetään.</p>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">&copy; <span id="current-year">2025</span> Muuttopalvelu Lehto. Kaikki oikeudet pidätetään.</p>
         </div>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
