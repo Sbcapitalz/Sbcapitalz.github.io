@@ -30,3 +30,13 @@
     .review-request { flex-direction: column; }
     .review-bottom > .btn, .review-request .btn, .review-compact-actions .btn { max-width: 100%; text-align: center; }
 }
+
+/* Customer feedback supplied by Muuttomaailma; keep separate from Google rating. */
+.partner-reviews { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid #cbd9e8; }
+.partner-reviews h3 { margin: 0 0 .4rem; color: var(--dark); font-size: 1.35rem; }
+.partner-grid { margin-top: 1rem; }
+.partner-review .review-stars { display: inline-block; margin-bottom: .65rem; }
+.review-star-empty { color: #78889a; }
+.review-details { margin-top: 1rem; }
+.review-details summary { width: fit-content; max-width: 100%; color: var(--primary-dark); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; padding: .5rem 0; }
+.review-details summary:focus-visible { outline: 3px solid #174bbd; outline-offset: 3px; }
